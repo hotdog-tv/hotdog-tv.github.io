@@ -1,0 +1,10 @@
+{
+  "versionCode": 97,
+  "versionName": "0.15.5",
+  "apk": "hotdogtv-0.15.5.apk",
+  "sha256": "c96e9fd84614f134d02d42c32960a8987ddee7c665c87dd2de38ea37d7a6c52e",
+  "size": 9996109,
+  "notes": "Hotdog TV 0.15.5: on radio stations that name what they're playing, the artist and song now show where the programme would, and a station with nothing to show no longer says No Information.",
+  "changelog": "changelog",
+  "released": "2026-12-04T03:19:24.697Z"
+}

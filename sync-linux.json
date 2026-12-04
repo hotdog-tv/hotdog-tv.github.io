@@ -1,0 +1,25 @@
+{
+  "version": "0.6.7",
+  "url": "HotdogTV-Sync-0.6.7-linux-amd64.tar.gz",
+  "sha256": "cf9ad2fb517c475ed9ad0ea96b0373ea1d7f4e6c0f8bc3872ae5e1d03e701301",
+  "size": 6608750,
+  "notes": "Locked out of the portal? The owner, or any admin, can now get back in from the server's own computer: -reset-admin <username> makes a new-password link and turns off two-step sign-in (-list-admins shows the usernames).",
+  "released": "2026-12-04T13:59:46.820Z",
+  "files": {
+    "amd64": {
+      "url": "HotdogTV-Sync-0.6.7-linux-amd64.tar.gz",
+      "sha256": "cf9ad2fb517c475ed9ad0ea96b0373ea1d7f4e6c0f8bc3872ae5e1d03e701301",
+      "size": 6608750
+    },
+    "arm64": {
+      "url": "HotdogTV-Sync-0.6.7-linux-arm64.tar.gz",
+      "sha256": "4f2f2b2f07bc7cc93f0e6cc378785ce9a4d8c8589f3a15d8fb47fb674a631f6d",
+      "size": 6122253
+    },
+    "armv7": {
+      "url": "HotdogTV-Sync-0.6.7-linux-armv7.tar.gz",
+      "sha256": "d68b4486dd13c43b3d905ee1012799bd79a75a00c9bd42fe3d09ece46b97504d",
+      "size": 6293612
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version": "0.6.7",
+  "url": "HotdogTV-Sync-0.6.7-mac.tar.gz",
+  "sha256": "da4a2e623acb0e03407231082f5112245f5ed40b6bf693944ce0c95f9b34201e",
+  "size": 13012142,
+  "notes": "Locked out of the portal? The owner, or any admin, can now get back in from the server's own computer: -reset-admin <username> makes a new-password link and turns off two-step sign-in (-list-admins shows the usernames).",
+  "released": "2026-12-04T13:59:49.511Z",
+  "pkg": {
+    "url": "HotdogTV-Sync-0.6.7-mac.pkg",
+    "sha256": "8b7826c55f7d4696effed08051bc924f9d8d3d595278515ecacae1cbcd333f2b",
+    "size": 13171765
+  }
+}
