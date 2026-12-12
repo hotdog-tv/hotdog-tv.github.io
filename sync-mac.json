@@ -1,0 +1,13 @@
+{
+  "version": "0.6.9",
+  "url": "HotdogTV-Sync-0.6.9-mac.tar.gz",
+  "sha256": "6c197bdc1c22294501b974f0e749dfe13b36c851bd3ca3c96c44fc1d8daae07d",
+  "size": 13115094,
+  "notes": "Sync server 0.6.9: add Plex and Emby servers in the portal (Plex signs in with a plex.tv/link code) and every TV in your account gets them, and your Recent activity on the Account page can now be searched and paged.",
+  "released": "2026-12-10T14:31:38.680Z",
+  "pkg": {
+    "url": "HotdogTV-Sync-0.6.9-mac.pkg",
+    "sha256": "8812efc219ea8c99bf887d2eebba384d584d59bcfe5bae99124f549b380b7490",
+    "size": 13280970
+  }
+}

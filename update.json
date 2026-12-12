@@ -1,0 +1,10 @@
+{
+  "versionCode": 102,
+  "versionName": "0.15.6",
+  "apk": "hotdogtv-0.15.6.apk",
+  "sha256": "53e462dd074eacb25300ed01e7c422e644a63b1fcf390b4fc966f614a2284eac",
+  "size": 10164321,
+  "notes": "Hotdog TV 0.15.6: Profiles, each with its own Continue Watching, Watch List and favourites, Kids profiles with an age limit, Plex and Emby servers as movie and show sources, separate subtitle settings for Live TV and Movies & Shows, and a fix for live channels freezing part way through.",
+  "changelog": "changelog",
+  "released": "2026-12-10T14:00:37.240Z"
+}

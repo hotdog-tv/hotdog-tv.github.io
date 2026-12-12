@@ -1,0 +1,10 @@
+{
+  "versionCode": 104,
+  "versionName": "0.15.7-beta2",
+  "apk": "hotdogtv-0.15.7-beta2.apk",
+  "sha256": "4359c25a780d5825ceb0bcc1d3b9625c25ffb1d557f8a4debf01802d9a635081",
+  "size": 10172749,
+  "notes": "Hotdog TV 0.15.7 beta 2: Shuffle Show and Shuffle Season on a show's page, a new Playback setting that makes Back leave a movie or episode straight away instead of opening the menu, and the movie and catch-up buffer settings moved to Settings › Recording & Storage.",
+  "changelog": "changelog-beta",
+  "released": "2026-12-11T23:27:08.150Z"
+}

@@ -1,0 +1,6 @@
+{
+  "version": "0.6.9",
+  "image": "ghcr.io/hotdog-tv/hotdogtv-sync:0.6.9",
+  "notes": "Sync server 0.6.9: add Plex and Emby servers in the portal (Plex signs in with a plex.tv/link code) and every TV in your account gets them, and your Recent activity on the Account page can now be searched and paged.",
+  "released": "2026-12-10T14:31:44.207Z"
+}

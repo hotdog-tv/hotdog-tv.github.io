@@ -1,0 +1,8 @@
+{
+  "version": "0.6.9",
+  "url": "HotdogTV-Sync-Setup-0.6.9.exe",
+  "sha256": "131e4eddcc89d2b7881b2bd8b9ed124346ad5bc81a4e37dfd55cd902a1da7e9f",
+  "size": 11675306,
+  "notes": "Sync server 0.6.9: add Plex and Emby servers in the portal (Plex signs in with a plex.tv/link code) and every TV in your account gets them, and your Recent activity on the Account page can now be searched and paged.",
+  "released": "2026-12-10T14:31:30.990Z"
+}

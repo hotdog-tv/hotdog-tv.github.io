@@ -1,0 +1,25 @@
+{
+  "version": "0.6.9",
+  "url": "HotdogTV-Sync-0.6.9-linux-amd64.tar.gz",
+  "sha256": "00e5282685ed4b448ba05395445e91deb6a15e5e6dc2ea025e8d90317ea77e76",
+  "size": 6662473,
+  "notes": "Sync server 0.6.9: add Plex and Emby servers in the portal (Plex signs in with a plex.tv/link code) and every TV in your account gets them, and your Recent activity on the Account page can now be searched and paged.",
+  "released": "2026-12-10T14:31:34.341Z",
+  "files": {
+    "amd64": {
+      "url": "HotdogTV-Sync-0.6.9-linux-amd64.tar.gz",
+      "sha256": "00e5282685ed4b448ba05395445e91deb6a15e5e6dc2ea025e8d90317ea77e76",
+      "size": 6662473
+    },
+    "arm64": {
+      "url": "HotdogTV-Sync-0.6.9-linux-arm64.tar.gz",
+      "sha256": "abc8ba02d608221b757f633abb16d7d9c8697041ca5f058650f26aa279013531",
+      "size": 6172902
+    },
+    "armv7": {
+      "url": "HotdogTV-Sync-0.6.9-linux-armv7.tar.gz",
+      "sha256": "a35bb526e0d5a0e0ab07321cdbe82ea62f0fc0ad1ea758edf107d8a6e317abf5",
+      "size": 6345779
+    }
+  }
+}

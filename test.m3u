@@ -1,0 +1,9 @@
+#EXTM3U x-tvg-url="https://hotdog-tv.github.io/test/guide.xml"
+#EXTINF:-1 tvg-id="bbb" tvg-logo="https://hotdog-tv.github.io/test/bbb.png" group-title="VOD Tests",Big Buck Bunny (Mux HLS)
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="tos" tvg-logo="https://hotdog-tv.github.io/test/tos.png" group-title="VOD Tests",Tears of Steel (Unified Streaming)
+https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8
+#EXTINF:-1 tvg-id="bipbop" tvg-logo="https://hotdog-tv.github.io/test/bipbop.png" group-title="Developer Tests",Apple BipBop Multi-Bitrate
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8
+#EXTINF:-1 tvg-id="usp-live" tvg-logo="https://hotdog-tv.github.io/test/usp-live.png" group-title="Live Tests",Live Test Stream (Unified Streaming)
+https://demo.unified-streaming.com/k8s/live/stable/live.isml/.m3u8
