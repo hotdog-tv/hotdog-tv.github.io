@@ -1,0 +1,10 @@
+{
+  "versionCode": 110,
+  "versionName": "0.15.7-beta8",
+  "apk": "hotdogtv-0.15.7-beta8.apk",
+  "sha256": "67c9218acb9cd40cc1ba5eba04d1adfa490b5ad924a5de6ad565b5b75bfa6396",
+  "size": 10453864,
+  "notes": "Hotdog TV 0.15.7 beta 8: a faster search you can narrow to channels, programs, movies, shows or one playlist, with filters for actor or director, genre, year, rating and quality. Plus Christmas Home backgrounds, and moving backgrounds that are much lighter on your box.",
+  "changelog": "changelog-beta",
+  "released": "2026-12-19T08:39:11.345Z"
+}

@@ -1,0 +1,13 @@
+{
+  "version": "0.6.12",
+  "url": "HotdogTV-Sync-0.6.12-mac.tar.gz",
+  "sha256": "68347f9fe9322db0cef78f1f9a3b7230ae6dd33d7d3a12273c5858b3f49115cb",
+  "size": 13180037,
+  "notes": "Sync server 0.6.12: keeps your Home background pictures for your other TVs, and the portal's Profiles page can add pictures, choose each profile's Home background and set a Kids profile's age and age limit.",
+  "released": "2026-12-15T00:06:26.770Z",
+  "pkg": {
+    "url": "HotdogTV-Sync-0.6.12-mac.pkg",
+    "sha256": "9b9a4ddb5f92784fb93da9634d778e392ea4ec29e7fdf69aac02b9bd3dc54a1b",
+    "size": 13342613
+  }
+}

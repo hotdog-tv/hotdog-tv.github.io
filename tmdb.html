@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fff4dc">
+<title>Hotdog TV — Get a free TMDB API key</title>
+<!--
+  How to get a TMDB API key and put it into Hotdog TV, https://hotdog-tv.github.io/tmdb (no key
+  is built into the apps since 0.15.4). Source: scripts/downloads-site/ in the app's repo;
+  scripts/publish-repo.js copies it at every release, so edit it there, not in the downloads repo.
+  The pictures in img/tmdb/ are taken with scripts/tmdb-guide-shots.py, which swaps any key,
+  token, name or email for made-up ones before saving.
+-->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#fff4dc; --card:#fffaf0; --crust:#f3d9a4; --crust-dark:#e6bf78;
+  --ink:#4a2212; --ink-mid:#74472f; --ink-low:#9a7258;
+  --red:#e12c27; --red-dark:#c41f17; --red-deep:#9c150f;
+  --mustard:#f7ac1e; --mustard-dark:#e8960d; --mustard-deep:#c97a06;
+  --bun:#e8862c; --bun-light:#fbe3b5;
+}
+*{box-sizing:border-box}
+html{background:var(--page)}
+body{margin:0;min-height:100vh;color:var(--ink);
+  background:radial-gradient(44rem 26rem at 50% 4rem, #ffe7b3, transparent 70%), var(--page);
+  background-repeat:no-repeat;
+  font:16px/1.65 Nunito,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased}
+main{max-width:46rem;margin:0 auto;padding:2.25rem 16px 4rem}
+a{color:var(--red-dark);font-weight:700}
+a:hover{color:var(--red-deep)}
+.back{display:inline-block;margin-bottom:1.2rem;color:var(--ink-low);font-weight:700;text-decoration:none;font-size:.92rem}
+.back:hover{color:var(--ink)}
+h1{font:400 clamp(1.8rem,6vw,2.4rem)/1.15 "Lilita One",Nunito,sans-serif;letter-spacing:.01em;margin:0 0 .5rem;
+  background:linear-gradient(var(--red) 56%, var(--red-dark) 56%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0;color:var(--ink-mid);font-size:1.08rem;font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0;padding:0;list-style:none}
+.facts li{background:var(--bun-light);color:var(--ink);border-radius:999px;padding:.2rem .8rem;font-size:.88rem;font-weight:700}
+
+/* One card per step, numbered like the download page's install steps */
+.step{background:var(--card);border:2px solid var(--crust);border-radius:20px;box-shadow:0 5px 0 var(--crust-dark);
+  padding:1.3rem 1.4rem 1.4rem;margin-top:1.4rem}
+.step h2{display:flex;align-items:center;gap:.7rem;margin:0 0 .6rem;
+  font:400 1.35rem/1.2 "Lilita One",Nunito,sans-serif;letter-spacing:.01em;color:var(--ink)}
+.step h2 .n{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;
+  background:var(--mustard);box-shadow:0 2px 0 var(--mustard-deep)}
+.step p,.step li{color:var(--ink-mid)}
+.step p{margin:.5rem 0}
+.step ul{margin:.4rem 0;padding-left:1.2rem}
+.step li{margin:.3rem 0}
+b,strong{color:var(--ink);font-weight:800}
+code,.mono{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fff;color:var(--ink);
+  border:1px solid var(--crust);border-radius:6px;padding:.05rem .35rem;overflow-wrap:anywhere}
+
+/* The form's boxes and what to put in them */
+.fill{width:100%;border-collapse:separate;border-spacing:0;margin:.7rem 0;background:#fff;border:2px dashed var(--mustard);border-radius:12px;overflow:hidden}
+.fill th,.fill td{text-align:left;vertical-align:top;padding:.55rem .8rem;font-size:.94rem;border-top:1px solid var(--bun-light)}
+.fill tr:first-child th,.fill tr:first-child td{border-top:0}
+.fill th{width:34%;color:var(--ink);font-weight:800}
+.fill td{color:var(--ink-mid)}
+
+/* Screenshots: TMDB's own pages, in a frame */
+.shot{margin:1rem 0 .3rem;text-align:center}
+.shot img{max-width:100%;height:auto;border:2px solid var(--crust);border-radius:12px;background:#fff;
+  box-shadow:0 4px 0 var(--crust-dark)}
+.shot figcaption{margin-top:.5rem;color:var(--ink-low);font-size:.86rem;font-weight:600}
+
+.tip{margin:.8rem 0 0;padding:.7rem .9rem;border-radius:12px;background:var(--bun-light);color:var(--ink);font-size:.93rem}
+.tip b{color:var(--ink)}
+.warn{background:#fde2dc}
+
+.faq{margin-top:2.2rem}
+.faq h2{font:400 1.35rem/1.2 "Lilita One",Nunito,sans-serif;margin:0 0 .4rem;
+  background:linear-gradient(var(--red) 56%, var(--red-dark) 56%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.faq h3{margin:1.1rem 0 .2rem;font-size:1rem;font-weight:800;color:var(--ink)}
+.faq p{margin:0;color:var(--ink-mid)}
+
+footer{margin-top:2.5rem;text-align:center;color:var(--ink-low);font-size:.84rem;font-weight:600}
+footer a{color:var(--ink-low);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">&larr; Hotdog TV downloads</a>
+
+<h1>Get a free TMDB API key</h1>
+<p class="lead">Episode names, plots, posters and title logos that your provider leaves out come from
+<a href="https://www.themoviedb.org/">TMDB</a>, The Movie Database. To get them, Hotdog TV needs a key of
+your own. It's free and takes about five minutes.</p>
+<ul class="facts">
+  <li>Free for personal use</li>
+  <li>About 5 minutes</li>
+  <li>Easiest on a computer</li>
+</ul>
+
+<section class="step">
+  <h2><span class="n">1</span>Make a TMDB account</h2>
+  <p>Open <a href="https://www.themoviedb.org/signup">themoviedb.org/signup</a>. Pick a <b>Username</b> and
+  <b>Password</b>, type your <b>Email</b> and press <b>Sign Up</b>. You can also use <b>Continue with Google</b>
+  or <b>Continue with Apple</b>.</p>
+  <figure class="shot"><a href="img/tmdb/signup.png" title="Open full size"><img src="img/tmdb/signup.png" width="610" height="760" alt="TMDB's Sign Up page: Continue with Google, Continue with Apple, Email me a sign-in link, or a username, password and email" loading="lazy"></a></figure>
+  <p>TMDB emails you a link. Open it to confirm your email address, then
+  <a href="https://www.themoviedb.org/login">log in</a>.</p>
+  <div class="tip"><b>No email?</b> Check your junk folder. You can send it again with
+  <b>Resend Verification Email</b> on the log-in page.</div>
+</section>
+
+<section class="step">
+  <h2><span class="n">2</span>Say it's for personal use</h2>
+  <p>Logged in, open <a href="https://www.themoviedb.org/settings/api/request">themoviedb.org/settings/api/request</a>.
+  To get there yourself, click your picture at the top right, choose <b>Settings</b>, then <b>API</b> in the list
+  on the left, then <b>Create</b>.</p>
+  <figure class="shot"><a href="img/tmdb/personal-use.png" title="Open full size"><img src="img/tmdb/personal-use.png" width="920" height="403" alt="TMDB asks: Is the intended use of our API for personal use? No, I am building a commercial application. Yes, this is for my own personal use only." loading="lazy"></a></figure>
+  <p>TMDB asks <b>Is the intended use of our API for personal use?</b> Press <b>Yes</b>, then tick the box to
+  confirm the key is only for personal, non-commercial use.</p>
+</section>
+
+<section class="step">
+  <h2><span class="n">3</span>Fill in the form</h2>
+  <p>The <b>Developer Plan</b> is free. Under <b>Application Details</b>, you can copy these answers:</p>
+  <table class="fill">
+    <tr><th>Application Name</th><td>Hotdog TV</td></tr>
+    <tr><th>Application URL</th><td><span class="mono">https://hotdog-tv.github.io/</span></td></tr>
+    <tr><th>Type of Use</th><td>Leave it on <b>Desktop Application</b></td></tr>
+    <tr><th>Application Summary</th><td>Showing movie and show details in the Hotdog TV player on my own TV.</td></tr>
+  </table>
+  <figure class="shot"><a href="img/tmdb/form.png" title="Open full size"><img src="img/tmdb/form.png" width="920" height="537" alt="TMDB's Developer Plan form: Application Name, Application URL, Type of Use and Application Summary" loading="lazy"></a></figure>
+  <p>Below that, under <b>Contact Info</b>, TMDB asks for your name, phone number and so on. Fill those in and
+  submit the form. Your details go to TMDB only. Hotdog TV never sees them.</p>
+</section>
+
+<section class="step">
+  <h2><span class="n">4</span>Copy your API Key</h2>
+  <p>There's no waiting: the key is made straight away. TMDB says you're on the Free Developer plan. Click
+  <b>Access your API key details here</b>.</p>
+  <figure class="shot"><a href="img/tmdb/subscription.png" title="Open full size"><img src="img/tmdb/subscription.png" width="644" height="133" alt="Subscription Details: You are currently on the Free Developer plan. Access your API key details here." loading="lazy"></a></figure>
+  <p>At the bottom of the page is your <b>API Key</b>: 32 letters and numbers. Copy that one.</p>
+  <figure class="shot"><a href="img/tmdb/key.png" title="Open full size"><img src="img/tmdb/key.png" width="920" height="326" alt="TMDB's API page: the long API Read Access Token, and under it the short API Key (made up here)" loading="lazy"></a>
+    <figcaption>The key in this picture is made up. Yours will be different.</figcaption></figure>
+  <div class="tip warn"><b>Not the long one.</b> Above the key is an <b>API Read Access Token</b>, a much longer
+  line starting <span class="mono">eyJ</span>. Hotdog TV doesn't take that one.</div>
+  <p>You can come back to <a href="https://www.themoviedb.org/settings/api">Settings › API</a> at any time to
+  see your key again.</p>
+</section>
+
+<section class="step">
+  <h2><span class="n">5</span>Put it into Hotdog TV</h2>
+  <p>In Hotdog TV, open <b>Settings › General › TMDb API Key</b>.</p>
+  <ul>
+    <li><b>On a TV box or Apple TV:</b> choose <b>Use Your Phone</b> and scan the code with a phone on the same
+    Wi-Fi. Paste the key on the phone and press <b>Send</b>. If you'd rather type all 32 letters with the remote,
+    choose <b>Type Your Key</b>.</li>
+    <li><b>On a computer:</b> paste the key into <b>Type Your Key</b>.</li>
+    <li><b>With Hotdog TV Sync:</b> paste it once under <b>Settings › General › TMDb API key</b> in the sync
+    portal, and every device on your account gets it.</li>
+  </ul>
+  <p>Hotdog TV checks the key with TMDB and says <b>Key added</b>. Movies and Shows fill in their details from
+  then on.</p>
+</section>
+
+<section class="faq">
+  <h2>If something's not right</h2>
+  <h3>“TMDb turned that key down”</h3>
+  <p>That usually means the Read Access Token went in instead of the API Key, or a character is missing.
+  Copy the 32-character <b>API Key</b> from Settings › API again.</p>
+  <h3>“That doesn't look like a TMDb API key”</h3>
+  <p>A key is exactly 32 letters (a to f) and numbers. Check for a space at the start or end.</p>
+  <h3>“Key kept, but TMDb didn't answer”</h3>
+  <p>The device couldn't reach TMDB just then. The key is saved and checked again later, so there's nothing
+  to do.</p>
+  <h3>Does it cost anything?</h3>
+  <p>No. TMDB's API is free for personal, non-commercial use. The key belongs to you, so don't post it anywhere
+  public.</p>
+</section>
+
+<footer>This product uses the TMDB API but is not endorsed or certified by TMDB.<br>
+<a href="./">Downloads</a> · <a href="privacy.html">Privacy</a></footer>
+</main>
+</body>
+</html>

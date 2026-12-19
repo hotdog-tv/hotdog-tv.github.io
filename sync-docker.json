@@ -1,0 +1,6 @@
+{
+  "version": "0.6.12",
+  "image": "ghcr.io/hotdog-tv/hotdogtv-sync:0.6.12",
+  "notes": "Sync server 0.6.12: keeps your Home background pictures for your other TVs, and the portal's Profiles page can add pictures, choose each profile's Home background and set a Kids profile's age and age limit.",
+  "released": "2026-12-15T00:19:34.284Z"
+}

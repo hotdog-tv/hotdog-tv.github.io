@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fff4dc">
+<title>Hotdog TV downloads</title>
+<!--
+  The site's home page, https://hotdog-tv.github.io/ (until old installs have updated, Cloudflare
+  also sends the old dl.auiptv.xyz/hotdogtv/ here). Source: scripts/downloads-site/ in the app's repo; scripts/publish-repo.js
+  copies it, with the logo and icons beside it, into the downloads repo at every release, so edit it
+  there, not in the downloads repo.
+  Layout (Rob 2026-12-04, "your device first"): one panel at a time, the visitor's own device to
+  start with, its download and install steps together; the other devices, Hotdog TV Sync and
+  Extra toppings (guides and the small print) in a list beside it, the chosen row joined to the panel. Fits a laptop screen without
+  scrolling; on a phone the list goes under the panel. Each panel has an address (#android,
+  #appletv, #windows, #mac, #linux, #sync, #extras) for linking straight to it. Without JavaScript
+  every panel shows, one under another.
+  The buttons point at the always-newest file names; the version, size and date in each panel are
+  read from the same manifests the apps' update checks read, so a release never needs the page edited.
+-->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Everything here is taken from the logo: ketchup red, mustard, the bun's oranges and the
+   sausage's dark brown; chunky two-tone lettering (Lilita One is the nearest web font). */
+:root{
+  --page:#fff4dc;           /* bun, lightest */
+  --card:#fffaf0;
+  --crust:#f3d9a4;          /* card edges */
+  --crust-dark:#e6bf78;     /* the darker underside under cards */
+  --ink:#4a2212;            /* sausage brown: text, and the TV in the logo here */
+  --ink-mid:#74472f;
+  --ink-low:#8a634a;
+  --red:#e12c27; --red-dark:#c41f17; --red-deep:#9c150f;
+  --mustard:#f7ac1e; --mustard-dark:#e8960d; --mustard-deep:#c97a06;
+  --bun:#e8862c; --bun-light:#fbe3b5; --sauce:#fff1d0;
+}
+*{box-sizing:border-box}
+html{background:var(--page)}
+body{margin:0;min-height:100vh;color:var(--ink);
+  background:radial-gradient(44rem 22rem at 30% 0, #ffe7b3, transparent 70%), var(--page);
+  background-repeat:no-repeat;
+  font:16px/1.5 Nunito,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased}
+main{max-width:71rem;margin:0 auto;padding:1.75rem 16px 2rem}
+a{color:var(--red-dark);font-weight:700}
+a:hover{color:var(--red-deep)}
+[hidden]{display:none!important}
+
+/* The logo beside a line about the app */
+.hero{display:flex;align-items:center;gap:2.25rem;margin-bottom:1.4rem}
+.hero img{height:4.75rem;width:auto;display:block;flex:none}
+.hero h1{margin:0 0 .15rem;font:400 1.9rem/1.1 "Lilita One",Nunito,sans-serif;letter-spacing:.01em;
+  background:linear-gradient(var(--red) 56%, var(--red-dark) 56%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--ink-mid);font-size:1.06rem;font-weight:600}
+
+/* The panel, and the list beside it */
+.layout{display:flex;gap:1.5rem;align-items:flex-start}
+.stage{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1rem}
+.side{flex:0 0 23.75rem;display:flex;flex-direction:column;gap:.6rem}
+
+/* Chunky two-tone lettering, like HOT DOG */
+.panel h2,.panel h3,.side-title,.btn,.tag,.pick-name,.tile-name,ol>li::before{font-family:"Lilita One",Nunito,sans-serif;font-weight:400}
+
+.panel{background:var(--card);border:2px solid var(--mustard);border-radius:24px;box-shadow:0 6px 0 var(--crust-dark);
+  padding:1.6rem 1.85rem;display:flex;flex-direction:column;gap:.85rem;scroll-margin-top:1rem}
+.js .panel{display:none}
+.js .panel.on{display:flex;animation:panel-in .3s ease-out}
+@keyframes panel-in{from{opacity:0;transform:translateY(6px)}}
+.head{display:flex;align-items:center;gap:1rem}
+.ico{flex:none;width:4rem;height:4rem;border-radius:18px;display:grid;place-items:center;background:var(--bun-light);color:var(--ink)}
+.ico svg{width:2.1rem;height:2.1rem}
+.ico.mustard{background:var(--mustard);box-shadow:0 3px 0 var(--mustard-deep)}
+.head div{min-width:0;display:flex;flex-direction:column;gap:.15rem}
+.panel h2{margin:0;font-size:2.1rem;line-height:1.1;letter-spacing:.01em}
+.tag{align-self:flex-start;font-size:.82rem;line-height:1;letter-spacing:.03em;color:#fff;background:var(--red);border-radius:999px;padding:.32rem .65rem .26rem}
+.tag.soft{color:var(--ink-mid);background:var(--bun-light)}
+.needs{margin:0;color:var(--ink-mid);font-size:1rem}
+.get{display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap}
+.meta{margin:0;color:var(--ink-low);font-size:.88rem;font-weight:700}
+.meta a{white-space:nowrap}
+.metas{display:flex;flex-wrap:wrap;gap:.1rem 1rem}
+
+/* Ketchup and mustard buttons, pressed in when clicked */
+.btn{font-size:1.08rem;line-height:1.1;letter-spacing:.02em;text-decoration:none;cursor:pointer;
+  border-radius:14px;padding:.7rem 1.1rem .62rem;border:0;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;position:relative;top:0;transition:top .08s,box-shadow .08s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.big{font-size:1.25rem;padding:.9rem 1.6rem .8rem}
+.btn.big svg{width:20px;height:20px}
+.btn.primary{color:#fff;background:linear-gradient(var(--red) 55%, var(--red-dark) 55%);box-shadow:0 4px 0 var(--red-deep)}
+.btn.primary:hover{color:#fff;filter:brightness(1.06)}
+.btn.ghost{color:var(--ink);background:linear-gradient(var(--mustard) 55%, var(--mustard-dark) 55%);box-shadow:0 4px 0 var(--mustard-deep)}
+.btn.ghost:hover{color:var(--ink);filter:brightness(1.05)}
+.btn:active{top:3px;box-shadow:0 1px 0 var(--red-deep)}
+.btn.ghost:active{box-shadow:0 1px 0 var(--mustard-deep)}
+.btn:focus-visible,.pick:focus-visible,.tile:focus-visible,.seg button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* Install steps */
+.steps{border-top:2px dashed var(--crust);padding-top:1rem;display:flex;flex-direction:column;gap:.6rem}
+.panel h3{margin:0;font-size:1.25rem;line-height:1.2;color:var(--red)}
+ol{list-style:none;counter-reset:s;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
+ol>li{counter-increment:s;position:relative;padding:.1rem 0 0 2.5rem;color:var(--ink-mid);font-size:.95rem}
+ol>li::before{content:counter(s);position:absolute;left:0;top:0;width:1.75rem;height:1.75rem;border-radius:50%;
+  display:grid;place-items:center;font-size:.95rem;color:var(--ink);background:var(--mustard);box-shadow:0 2px 0 var(--mustard-deep)}
+ol b{color:var(--ink);font-weight:800}
+.sub{display:block;margin-top:.25rem}
+.url{display:inline-block;margin:.35rem 0 .1rem;font:700 1.15rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  background:#fff;border:2px dashed var(--mustard);border-radius:12px;padding:.45rem .9rem;color:var(--ink);overflow-wrap:anywhere}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fff;color:var(--ink);
+  border:1px solid var(--crust);border-radius:6px;padding:.05rem .35rem;overflow-wrap:anywhere}
+.note{margin:0;color:var(--ink-low);font-size:.86rem;font-weight:600}
+
+/* Hotdog TV Sync: one set of steps for each kind of computer */
+.seg{display:flex;gap:.5rem;flex-wrap:wrap}
+.seg button{font:400 1rem/1 "Lilita One",Nunito,sans-serif;letter-spacing:.02em;cursor:pointer;color:var(--ink);
+  background:#fff;border:2px solid var(--crust);border-radius:12px;padding:.55rem .9rem .5rem}
+.seg button[aria-pressed="true"]{color:#fff;background:var(--red);border-color:var(--red-dark)}
+
+/* Extra toppings: guides and the small print */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin-top:.3rem}
+.tile{border:2px solid var(--crust);background:#fff;border-radius:16px;box-shadow:0 3px 0 var(--crust-dark);padding:1rem;
+  display:flex;gap:.85rem;align-items:flex-start;text-decoration:none;color:var(--ink);font-weight:400}
+.tile:hover{border-color:var(--bun);color:var(--ink)}
+.tile .ico{width:2.75rem;height:2.75rem;border-radius:12px}
+.tile .ico svg{width:1.5rem;height:1.5rem}
+.tile-name{display:block;font-size:1.18rem;line-height:1.2;color:var(--red-dark)}
+.tile-text{display:block;margin-top:.15rem;font-size:.9rem;line-height:1.45;color:var(--ink-mid)}
+
+/* The list beside the panel */
+.side-title{margin:0 0 .1rem;font-size:1.25rem;line-height:1.2;color:var(--red)}
+.pick{display:flex;align-items:center;gap:.75rem;padding:.5rem .85rem;border:2px solid var(--crust);background:var(--card);
+  border-radius:16px;box-shadow:0 3px 0 var(--crust-dark);text-decoration:none;color:var(--ink);font-weight:400}
+.pick:hover{border-color:var(--bun);color:var(--ink)}
+.pick .ico{width:2.6rem;height:2.6rem;border-radius:12px}
+.pick .ico svg{width:1.35rem;height:1.35rem}
+.pick-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.pick-name{font-size:1.12rem;line-height:1.2}
+.pick-line{font-size:.82rem;font-weight:600;color:var(--ink-low)}
+.pick .chev{flex:none;width:20px;height:20px;color:var(--red-dark)}
+.pick.extra{margin-top:.35rem;background:var(--sauce);border-color:var(--mustard)}
+.pick.current{border-color:var(--mustard);background:var(--sauce)}
+.pick.current .chev{visibility:hidden}
+
+/* Wide screens: the chosen row joins the panel, a bridge from the list to what it shows. The panel
+   is at least as tall as the list, so every row has panel beside it to join. */
+@media (min-width:56.01rem){
+  .layout{align-items:stretch}
+  .js .panel.on{flex:1 0 auto}
+  /* The bridge: each row's card is drawn by its ::before, and the row reaches left across the gap
+     to the panel's edge. When the row is chosen its card stretches out over the gap and onto the
+     panel's border, so the bridge and the row are one shape with one top and bottom edge (two
+     shapes side by side can land a pixel apart at some display scales).
+     It reaches the panel's border, not over it, and the
+     border is covered between its edges (below), so the corners where they meet are the panel's own.
+     Opening: the card squares off and takes the mustard edge at once, stretches to the panel, and
+     as it arrives the panel's border between its edges slides open from the middle (the "gate").
+     Closing ("leaving", for a moment): the gate slides shut, the card shrinks back, then it rounds
+     off and fades back. The card's easing ends gently but not slowly, so the gate opens as it lands. */
+  .side .pick{position:relative;z-index:1;margin-left:calc(-1.5rem - 2px);border:0;background:none;box-shadow:none;
+    padding:calc(.5rem + 2px) calc(.85rem + 2px) calc(.5rem + 2px) calc(.85rem + 1.5rem + 4px)}
+  .side .pick:focus-visible{outline:none}
+  .pick::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:0;left:calc(1.5rem + 2px);
+    border:2px solid var(--crust);border-radius:16px;background:var(--card);box-shadow:0 3px 0 var(--crust-dark);
+    transition:left .3s cubic-bezier(.4,0,.2,1),border-color .15s}
+  .pick:hover::before{border-color:var(--bun)}
+  .pick:focus-visible::before{outline:3px solid var(--ink);outline-offset:3px}
+  .pick.extra::before{background:var(--sauce);border-color:var(--mustard)}
+  .pick.current::before{left:2px;border-color:var(--mustard);border-left-width:0;border-radius:0 16px 16px 0;
+    background:var(--card);box-shadow:0 3px 0 transparent;transition:left .3s cubic-bezier(.4,0,.2,1)}
+  .pick.leaving::before{transition:left .3s cubic-bezier(.4,0,.2,1) .1s,border-color .2s .36s,background-color .2s .36s,
+    box-shadow .2s .36s,border-radius 0s .4s,border-left-width 0s .4s}
+  /* Where it meets the panel the card stops at the panel's border, which makes the corners; this
+     covers just that border between the card's top and bottom edges: the gate, opened from the
+     middle as the card lands, shut first when it leaves. */
+  .pick::after{content:"";position:absolute;top:2px;bottom:2px;left:-4px;width:6px;background:var(--card);
+    transform:scaleY(0);transition:transform .12s ease-in}
+  .pick.current::after{transform:none;transition:transform .16s ease-out .22s}
+  /* (Extra toppings, the last row, sits level with the panel's bottom: its bridge carries on the
+     panel's thick base, so the two read as one piece) */
+  .pick.extra.current::before{box-shadow:0 6px 0 var(--crust-dark)}
+  /* (the last row sits level with the panel's bottom: square that corner so they meet cleanly) */
+  .layout[data-on="extras"] .panel.on{border-bottom-right-radius:0}
+}
+
+footer{margin-top:1.75rem;color:var(--ink-low);font-size:.86rem;font-weight:600;text-align:center}
+
+@media (max-width:56rem){
+  .layout{flex-direction:column;align-items:stretch}
+  .side{flex:none}
+}
+@media (max-width:40rem){
+  main{padding-top:1.25rem}
+  .hero{flex-direction:column;gap:.75rem;text-align:center}
+  .hero img{height:3.75rem}
+  .hero h1{font-size:1.6rem}
+  .panel{padding:1.25rem}
+  .panel h2{font-size:1.6rem}
+  .ico{width:3.25rem;height:3.25rem}
+  .ico svg{width:1.7rem;height:1.7rem}
+  .get .btn{flex:1}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.btn,.pick,.pick::before,.pick.leaving::before,.pick::after,.pick.current::after{transition:none}.js .panel.on{animation:none}}
+</style>
+<script>document.documentElement.className = 'js'</script>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <img src="logo-wide.svg" alt="Hotdog TV" width="1489" height="395">
+  <div>
+    <h1>Live TV with all the toppings</h1>
+    <p>A TV guide, catch-up and recordings for your IPTV playlists, on your TV box and your computer.</p>
+  </div>
+</header>
+
+<div class="layout">
+<div class="stage">
+
+<section class="panel" id="android" aria-labelledby="h-android">
+  <div class="head">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg></span>
+    <div>
+      <span class="tag" data-mine-tag hidden>Looks like you're on Android</span>
+      <h2 id="h-android">Hotdog TV for Android TV &amp; Fire TV</h2>
+    </div>
+  </div>
+  <p class="needs">Fire TV, Google TV, Nvidia Shield and other Android TV boxes, Android 7.0 or newer.</p>
+  <div class="get">
+    <a class="btn primary big" href="latest.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download</a>
+    <p class="meta"><span data-manifest="update.json"></span> <a href="changelog.html">What's new</a></p>
+  </div>
+  <div class="steps">
+    <h3>How to install</h3>
+    <ol>
+      <li>On the TV box, install the <b>Downloader</b> app (by AFTVnews) from the Amazon Appstore or Google Play.</li>
+      <li>Let Downloader install apps.
+        <span class="sub"><b>Fire TV:</b> Settings › My Fire TV › Developer options › Install unknown apps › Downloader: On.
+        No Developer options? Go to Settings › My Fire TV › About and press Select on the device name seven times.</span>
+        <span class="sub"><b>Google TV / Android TV:</b> Settings › Apps › Security &amp; restrictions › Unknown sources › Downloader: On.
+        On a Shield it's under Settings › Device Preferences › Security &amp; restrictions.</span></li>
+      <li>Open Downloader, type this code and press Go: <span class="url">6354650</span>
+        <span class="sub">Or type the address instead: <code>hotdog-tv.github.io/latest.apk</code></span></li>
+      <li>Choose <b>Install</b>, then <b>Open</b>. When Downloader offers to delete the downloaded file, you can.</li>
+    </ol>
+    <p class="note">From then on Hotdog TV updates itself: it tells you when a new version is out.</p>
+  </div>
+</section>
+
+<section class="panel" id="appletv" aria-labelledby="h-appletv">
+  <div class="head">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+    <div>
+      <span class="tag soft">Beta</span>
+      <h2 id="h-appletv">Hotdog TV for Apple TV</h2>
+    </div>
+  </div>
+  <p class="needs">Apple TV HD or Apple TV 4K with tvOS 18 or newer. A beta through Apple's TestFlight app.</p>
+  <div class="get">
+    <a class="btn primary big" href="https://testflight.apple.com/join/EHEfUjKK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>Join the beta</a>
+  </div>
+  <div class="steps">
+    <h3>How to install</h3>
+    <ol>
+      <li>On the Apple TV, install <b>TestFlight</b> from the App Store.</li>
+      <li>On an iPhone, iPad or Mac signed in to the same Apple Account as the Apple TV, open the invite link and choose <b>Accept</b>:
+        <span class="url"><a href="https://testflight.apple.com/join/EHEfUjKK">testflight.apple.com/join/EHEfUjKK</a></span></li>
+      <li>Open TestFlight on the Apple TV, choose <b>Hotdog TV</b>, then <b>Install</b>.</li>
+    </ol>
+    <p class="note">TestFlight installs new versions as they come out, so keep it on the Apple TV.</p>
+  </div>
+</section>
+
+<section class="panel" id="windows" aria-labelledby="h-windows">
+  <div class="head">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z"/></svg></span>
+    <div>
+      <span class="tag" data-mine-tag hidden>Looks like you're on Windows</span>
+      <h2 id="h-windows">Hotdog TV for Windows</h2>
+    </div>
+  </div>
+  <p class="needs">Windows 10 or 11, 64-bit. Or the <a href="HotdogTV-portable-win64.zip">portable zip</a>, which needs no installing.</p>
+  <div class="get">
+    <a class="btn primary big" href="HotdogTV-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+    <p class="meta"><span data-manifest="desktop-win.json"></span></p>
+  </div>
+  <div class="steps">
+    <h3>How to install</h3>
+    <ol>
+      <li>Run <b>HotdogTV-Setup.exe</b> and follow the steps.</li>
+      <li>If Windows says “Windows protected your PC”, choose <b>More info</b>, then <b>Run anyway</b>.
+        The installer isn't signed with a paid certificate, so Windows doesn't recognise it yet.</li>
+      <li>Rather not install anything? Take the <a href="HotdogTV-portable-win64.zip">portable zip</a>, unzip it somewhere you can
+        write to (Desktop or Documents, not Program Files) and run <b>Hotdog TV.exe</b> in the Hotdog TV folder.</li>
+    </ol>
+    <p class="note">The app offers new versions itself when they come out.</p>
+  </div>
+</section>
+
+<section class="panel" id="mac" aria-labelledby="h-mac">
+  <div class="head">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span>
+    <div>
+      <span class="tag" data-mine-tag hidden>Looks like you're on a Mac</span>
+      <h2 id="h-mac">Hotdog TV for Mac</h2>
+    </div>
+  </div>
+  <p class="needs">macOS 13 Ventura or newer, Apple Silicon or Intel.</p>
+  <div class="get">
+    <a class="btn primary big" href="HotdogTV.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download for Mac</a>
+    <p class="meta"><span data-manifest="desktop-mac.json"></span></p>
+  </div>
+  <div class="steps">
+    <h3>How to install</h3>
+    <ol>
+      <li>Open <b>HotdogTV.dmg</b> and drag <b>Hotdog TV</b> into Applications.</li>
+      <li>Open <b>Hotdog TV</b> from Applications. It's signed and checked by Apple, so it opens like any other app.</li>
+    </ol>
+    <p class="note">The app offers new versions itself, and they install without asking.</p>
+  </div>
+</section>
+
+<section class="panel" id="linux" aria-labelledby="h-linux">
+  <div class="head">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></svg></span>
+    <div>
+      <span class="tag" data-mine-tag hidden>Looks like you're on Linux</span>
+      <h2 id="h-linux">Hotdog TV for Linux</h2>
+    </div>
+  </div>
+  <p class="needs">64-bit PCs: Ubuntu 22.04, Fedora 36, Debian 12 or newer, and similar.</p>
+  <div class="get">
+    <a class="btn primary big" href="HotdogTV-x86_64.AppImage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download for Linux</a>
+    <p class="meta"><span data-manifest="desktop-linux.json"></span></p>
+  </div>
+  <div class="steps">
+    <h3>How to install</h3>
+    <ol>
+      <li>Make the file runnable: right-click › Properties › “Allow executing file as program”, or in a terminal
+        <code>chmod +x HotdogTV-x86_64.AppImage</code></li>
+      <li>Double-click it, or run <code>./HotdogTV-x86_64.AppImage</code></li>
+      <li>If it won't start, install FUSE 2: on Ubuntu 24.04 <code>sudo apt install libfuse2t64</code>,
+        on Ubuntu 22.04 and Debian <code>sudo apt install libfuse2</code>, on Fedora <code>sudo dnf install fuse-libs</code>.</li>
+    </ol>
+    <p class="note">The app offers new versions itself when they come out.</p>
+  </div>
+</section>
+
+<section class="panel" id="sync" aria-labelledby="h-sync">
+  <div class="head">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span>
+    <div>
+      <span class="tag soft">Optional</span>
+      <h2 id="h-sync">Hotdog TV Sync</h2>
+    </div>
+  </div>
+  <p class="needs">A small server for a Windows PC, a Mac or a Linux computer that stays on (a Raspberry Pi will do)<span data-reveal="docker" hidden>, or for Docker
+    (a NAS, a home server)</span>. It keeps your playlists, favourites and settings the same on every TV box and computer. You don't
+    need it to use Hotdog TV.</p>
+  <div class="metas">
+    <p class="meta">Windows: <span data-manifest="sync-win.json"></span></p>
+    <p class="meta">Mac: <span data-manifest="sync-mac.json"></span></p>
+    <p class="meta">Linux: <span data-manifest="sync-linux.json"></span></p>
+    <p class="meta" data-reveal="docker" hidden>Docker: <span data-manifest="sync-docker.json" data-reveals="docker"></span></p>
+  </div>
+  <div class="steps">
+    <h3>How to set it up</h3>
+    <div class="seg" role="group" aria-label="Your computer">
+      <button type="button" aria-pressed="true" data-seg="sync-win">Windows</button>
+      <button type="button" aria-pressed="false" data-seg="sync-mac">Mac</button>
+      <button type="button" aria-pressed="false" data-seg="sync-linux">Linux</button>
+      <button type="button" aria-pressed="false" data-seg="sync-docker" data-reveal="docker" hidden>Docker</button>
+    </div>
+    <div data-seg-panel="sync-win">
+      <ol>
+        <li><a href="HotdogTV-Sync-Setup.exe">Download the installer</a> (Windows 10 or 11, 64-bit), run it and follow the steps.</li>
+        <li>Open the setup link it gives you in a browser on any computer on your network, and make your admin login.</li>
+      </ol>
+    </div>
+    <div data-seg-panel="sync-mac">
+      <ol data-reveal="mac-pkg" hidden>
+        <li><a href="HotdogTV-Sync-mac.pkg">Download the installer</a> (for Apple Silicon and Intel Macs, macOS 13 or newer) and
+          double-click it.</li>
+        <li>When it finishes, your browser opens: make your admin login there.</li>
+      </ol>
+      <ol data-instead="mac-pkg">
+        <li><a href="HotdogTV-Sync-mac.tar.gz">Download it</a> (one download for Apple Silicon and Intel Macs) and double-click it to unpack it.</li>
+        <li>In Terminal: <code>cd ~/Downloads/hotdogtv-sync-*</code> and <code>sudo sh install.sh</code></li>
+        <li>Open the setup link it shows in a browser on any computer on your network, and make your admin login.</li>
+      </ol>
+      <p class="note">It starts with the Mac, before anyone signs in. Keep the Mac from sleeping, or devices can't reach it.</p>
+    </div>
+    <div data-seg-panel="sync-linux">
+      <ol>
+        <li>Download the one for your computer:
+          <a href="HotdogTV-Sync-linux-amd64.tar.gz">64-bit PC</a>,
+          <a href="HotdogTV-Sync-linux-arm64.tar.gz">64-bit ARM</a> (Raspberry Pi 4 or 5 with a 64-bit system) or
+          <a href="HotdogTV-Sync-linux-armv7.tar.gz">32-bit ARM</a>.</li>
+        <li>Unpack it and run the installer: <code>tar xzf HotdogTV-Sync-linux-*.tar.gz</code>, then
+          <code>cd hotdogtv-sync-*</code> and <code>sudo ./install.sh</code></li>
+        <li>Open the setup link it shows in a browser on any computer on your network, and make your admin login.</li>
+      </ol>
+      <p class="note">It runs as a service and starts with the computer (any Linux with systemd). If a firewall is on, let devices reach port 8920.</p>
+    </div>
+    <div data-seg-panel="sync-docker">
+      <ol>
+        <li>Download <a href="HotdogTV-Sync-docker-compose.yml" download="docker-compose.yml">docker-compose.yml</a> into a folder of
+          its own, and set your time zone in it.</li>
+        <li>In that folder: <code>docker compose up -d</code></li>
+        <li><code>docker compose logs</code> shows a setup link. Put the computer's address in it, open it in a browser, and make
+          your admin login.</li>
+      </ol>
+      <p class="note">The image is <code>ghcr.io/hotdog-tv/hotdogtv-sync</code>, for 64-bit PCs and ARM. Update it with
+        <code>docker compose pull &amp;&amp; docker compose up -d</code>; your data stays in its volume.</p>
+    </div>
+    <p class="note">Its portal tells you when there is a newer version, and Update now there installs it; your data is kept.</p>
+  </div>
+</section>
+
+<section class="panel" id="extras" aria-labelledby="h-extras">
+  <div class="head">
+    <span class="ico mustard" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v3h-4zM9 5h6l1 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8zM8.5 12h7"/></svg></span>
+    <div>
+      <h2 id="h-extras">Extra toppings</h2>
+    </div>
+  </div>
+  <p class="needs">Guides, comparisons and the small print, to go with your Hotdog TV.</p>
+  <div class="tiles">
+    <a class="tile" href="tmdb.html">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></span>
+      <span><span class="tile-name">Get a free TMDB key</span>
+        <span class="tile-text">Movie and show details need a free key of your own. About five minutes, step by step.</span></span>
+    </a>
+    <a class="tile" href="compare.html">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="7" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="7" height="15" rx="1.5"/><path d="M6 9h2M16 9h2M6 13h2M16 13h2"/></svg></span>
+      <span><span class="tile-name">Compare Hotdog TV</span>
+        <span class="tile-text">How it stacks up against other IPTV and media players, feature by feature.</span></span>
+    </a>
+    <a class="tile" href="changelog.html">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6l-5.3 2.9 1.1-6-4.4-4.2 6-.8z"/></svg></span>
+      <span><span class="tile-name">What's new</span>
+        <span class="tile-text">Every change in every app, newest first.</span></span>
+    </a>
+    <a class="tile" href="privacy.html">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <span><span class="tile-name">Privacy policy</span>
+        <span class="tile-text">How Hotdog TV handles your data.</span></span>
+    </a>
+  </div>
+</section>
+
+</div>
+
+<nav class="side" aria-label="Devices">
+  <p class="side-title">Choose your device</p>
+  <a class="pick" href="#android" data-pick="android">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+    <span class="pick-text"><span class="pick-name">Android TV &amp; Fire TV</span><span class="pick-line">Fire TV, Google TV, Nvidia Shield</span></span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </a>
+  <a class="pick" href="#appletv" data-pick="appletv">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+    <span class="pick-text"><span class="pick-name">Apple TV</span><span class="pick-line">Apple TV HD and 4K · TestFlight beta</span></span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </a>
+  <a class="pick" href="#windows" data-pick="windows">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z"/></svg></span>
+    <span class="pick-text"><span class="pick-name">Windows</span><span class="pick-line">Windows 10 and 11</span></span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </a>
+  <a class="pick" href="#mac" data-pick="mac">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span>
+    <span class="pick-text"><span class="pick-name">Mac</span><span class="pick-line">Apple Silicon and Intel</span></span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </a>
+  <a class="pick" href="#linux" data-pick="linux">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7.5 9 3 3-3 3M13 15h3.5"/></svg></span>
+    <span class="pick-text"><span class="pick-name">Linux</span><span class="pick-line">Ubuntu, Fedora, Debian and more</span></span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </a>
+  <a class="pick" href="#sync" data-pick="sync">
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span>
+    <span class="pick-text"><span class="pick-name">Hotdog TV Sync</span><span class="pick-line">Optional · keeps every device the same</span></span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </a>
+  <a class="pick extra" href="#extras" data-pick="extras">
+    <span class="ico mustard" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v3h-4zM9 5h6l1 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8zM8.5 12h7"/></svg></span>
+    <span class="pick-text"><span class="pick-name">Extra toppings</span><span class="pick-line">TMDB key guide, compare, what's new</span></span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </a>
+</nav>
+</div>
+
+<footer>Every file here is the newest release. Hotdog TV doesn't come with any channels: you add your own playlist.</footer>
+
+</main>
+<script>
+(function () {
+  // Version, size and release date in each panel, from the manifests the apps' update checks read.
+  function mb(bytes) { return (bytes / 1048576).toFixed(bytes < 10485760 ? 1 : 0) + ' MB' }
+  function day(iso) {
+    var d = new Date(iso)
+    return isNaN(d) ? '' : d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
+  }
+  function reveal(group) {
+    document.querySelectorAll('[data-reveal="' + group + '"]').forEach(function (x) { x.hidden = false })
+    document.querySelectorAll('[data-instead="' + group + '"]').forEach(function (x) { x.hidden = true })
+  }
+  document.querySelectorAll('[data-manifest]').forEach(function (el) {
+    fetch(el.getAttribute('data-manifest'), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw r.status; return r.json() })
+      .then(function (m) {
+        var parts = ['Version ' + (m.versionName || m.version)]
+        if (m.size) parts.push(mb(m.size))
+        if (m.released) parts.push(day(m.released))
+        // a dot before the "What's new" link, where there is one
+        el.textContent = parts.filter(Boolean).join(' · ') + (el.nextElementSibling ? ' ·' : '')
+        // Shown only once there is something published for it (Docker, until its first release)
+        var group = el.getAttribute('data-reveals')
+        if (group) reveal(group)
+        // (The Mac installer: until the first one is published, the archive's steps stand.)
+        if (m.pkg && el.getAttribute('data-manifest') === 'sync-mac.json') reveal('mac-pkg')
+      })
+      .catch(function () { /* the buttons still work without it */ })
+  })
+
+  // The visitor's own device: the panel to start on, marked as theirs. Phones and anything not
+  // recognised start on Android TV, the box most people set up from a phone.
+  var ua = navigator.userAgent, os = null
+  if (/AFT|CrKey|BRAVIA|SHIELD|Android TV|GoogleTV/i.test(ua)) os = 'android'
+  else if (/Android|iPhone|iPad/i.test(ua)) os = null
+  else if (/Windows/i.test(ua)) os = 'windows'
+  else if (/Macintosh|Mac OS X/i.test(ua)) os = 'mac'
+  else if (/Linux|X11/i.test(ua)) os = 'linux'
+  if (os) {
+    var tag = document.querySelector('#' + os + ' [data-mine-tag]')
+    if (tag) tag.hidden = false
+  }
+
+  // One panel at a time; its row in the list beside it is marked (and joined to it on wide screens).
+  var ids = ['android', 'appletv', 'windows', 'mac', 'linux', 'sync', 'extras']
+  function show(id, fromClick) {
+    if (ids.indexOf(id) < 0) id = os || 'android'
+    ids.forEach(function (x) {
+      document.getElementById(x).classList.toggle('on', x === id)
+      var pick = document.querySelector('[data-pick="' + x + '"]')
+      if (pick.classList.contains('current') && x !== id) {
+        // (keeps it above the panel while its bridge goes back in)
+        pick.classList.add('leaving')
+        setTimeout(function () { pick.classList.remove('leaving') }, 650)
+      }
+      if (x === id) pick.classList.remove('leaving')
+      pick.classList.toggle('current', x === id)
+      if (x === id) pick.setAttribute('aria-current', 'true'); else pick.removeAttribute('aria-current')
+    })
+    document.querySelector('.layout').setAttribute('data-on', id)
+    if (fromClick) {
+      history.replaceState(null, '', '#' + id)
+      // (a phone: the list is under the panel, so bring the panel into view)
+      var panel = document.getElementById(id)
+      if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+  document.querySelectorAll('[data-pick]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); show(a.getAttribute('data-pick'), true) })
+  })
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)) })
+  show(location.hash.slice(1))
+  // (opened from a link such as #mac: start at the top, where the panel is, not scrolled down to it)
+  if (location.hash) setTimeout(function () { window.scrollTo(0, 0) }, 0)
+
+  // Hotdog TV Sync: the steps for one kind of computer at a time (the visitor's, to start with).
+  var segs = document.querySelectorAll('[data-seg]')
+  function seg(name) {
+    segs.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-seg') === name ? 'true' : 'false') })
+    document.querySelectorAll('[data-seg-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-seg-panel') !== name })
+  }
+  segs.forEach(function (b) { b.addEventListener('click', function () { seg(b.getAttribute('data-seg')) }) })
+  seg({ mac: 'sync-mac', linux: 'sync-linux' }[os] || 'sync-win')
+})()
+</script>
+</body>
+</html>

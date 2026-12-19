@@ -1,0 +1,25 @@
+{
+  "version": "0.6.12",
+  "url": "HotdogTV-Sync-0.6.12-linux-amd64.tar.gz",
+  "sha256": "ecb40d824f421acb4be73d3eeb598eec15f367e860fb2b62be99ffa38027a951",
+  "size": 6693577,
+  "notes": "Sync server 0.6.12: keeps your Home background pictures for your other TVs, and the portal's Profiles page can add pictures, choose each profile's Home background and set a Kids profile's age and age limit.",
+  "released": "2026-12-15T00:06:22.350Z",
+  "files": {
+    "amd64": {
+      "url": "HotdogTV-Sync-0.6.12-linux-amd64.tar.gz",
+      "sha256": "ecb40d824f421acb4be73d3eeb598eec15f367e860fb2b62be99ffa38027a951",
+      "size": 6693577
+    },
+    "arm64": {
+      "url": "HotdogTV-Sync-0.6.12-linux-arm64.tar.gz",
+      "sha256": "72f9a099db3cb6baacdeb58cfe3c482d3b897143b14f6566aac919f1bb2d5fa8",
+      "size": 6201100
+    },
+    "armv7": {
+      "url": "HotdogTV-Sync-0.6.12-linux-armv7.tar.gz",
+      "sha256": "0d81fcd039728528f3b0c3ab5ec0adb52c5b46bf7a93a7e9e548e177b97067c1",
+      "size": 6374473
+    }
+  }
+}
