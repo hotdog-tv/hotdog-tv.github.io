@@ -1,0 +1,10 @@
+{
+  "versionCode": 121,
+  "versionName": "0.16.2",
+  "apk": "hotdogtv-0.16.2.apk",
+  "sha256": "3346ba5ca649938d369bbf624c97baba205a705654affd2ca2d1ea8b3dda39ec",
+  "size": 10584812,
+  "notes": "Hotdog TV 0.16.2: New Games added, Pinball and Snap. Fixed: some shows said \"No episodes available\", and Up and Down sometimes went through every channel instead of your Favourites.",
+  "changelog": "changelog-android",
+  "released": "2026-12-26T14:15:50.514Z"
+}

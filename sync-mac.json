@@ -1,0 +1,13 @@
+{
+  "version": "0.6.13",
+  "url": "HotdogTV-Sync-0.6.13-mac.tar.gz",
+  "sha256": "41aab966159269b4708fb0d11ac9ca74c14e6f29b102f2c23eed99f3ea5c3a3e",
+  "size": 13283132,
+  "notes": "Sync server 0.6.13: Coming from TiviMate in the portal. Upload a TiviMate 5 backup on the Playlists page and choose where each playlist goes; favourites, hidden channels, names, groups of your own and channel order come across for all your devices.",
+  "released": "2026-12-22T01:31:41.836Z",
+  "pkg": {
+    "url": "HotdogTV-Sync-0.6.13-mac.pkg",
+    "sha256": "be32598aff29a42afe649e98b51fcf578a6edb545864a6f651fb26ed17f8fca9",
+    "size": 13446373
+  }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotdog TV: page not found</title>
+<!-- What GitHub Pages serves for any address it doesn't have. The site was under
+     /hotdog-tv/hotdogtv/ before 2026-11-26: anything asked for there is sent on to the same name
+     at the top (one that isn't there either ends up back here, which says so). -->
+<script>
+(function () {
+  var old = /^\/(?:hotdog-tv\/hotdogtv|hotdog-tv|hotdogtv)(?:\/|$)(.*)$/.exec(location.pathname)
+  if (!old) return
+  // (One leading slash only: "//somewhere.else" would be another site.)
+  location.replace('/' + old[1].replace(/^[\/\\]+/, '') + location.search + location.hash)
+})()
+</script>
+<style>body{margin:0;padding:3rem 1.25rem;font:17px/1.5 system-ui,sans-serif;text-align:center;background:#fff4dc;color:#1d1d1d}a{color:#cf201a}img{width:min(240px,60vw)}</style>
+</head>
+<body>
+<p><img src="/logo.svg" alt="Hotdog TV"></p>
+<p>That page isn't here. Everything is on the <a href="/">download page</a>.</p>
+</body>
+</html>
