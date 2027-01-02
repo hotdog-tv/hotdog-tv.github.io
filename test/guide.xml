@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <tv generator-info-name="Hotdog TV test guide">
-  <channel id="bbb"><display-name>Big Buck Bunny (Mux HLS)</display-name><icon src="https://hotdog-tv.github.io/test/bbb.png"/></channel>
-  <channel id="tos"><display-name>Tears of Steel (Unified Streaming)</display-name><icon src="https://hotdog-tv.github.io/test/tos.png"/></channel>
-  <channel id="bipbop"><display-name>Apple BipBop Multi-Bitrate</display-name><icon src="https://hotdog-tv.github.io/test/bipbop.png"/></channel>
-  <channel id="usp-live"><display-name>Live Test Stream (Unified Streaming)</display-name><icon src="https://hotdog-tv.github.io/test/usp-live.png"/></channel>
+  <channel id="bbb"><display-name>Big Buck Bunny (Mux HLS)</display-name><icon src="https://hotdogtv.app/test/bbb.png"/></channel>
+  <channel id="tos"><display-name>Tears of Steel (Unified Streaming)</display-name><icon src="https://hotdogtv.app/test/tos.png"/></channel>
+  <channel id="bipbop"><display-name>Apple BipBop Multi-Bitrate</display-name><icon src="https://hotdogtv.app/test/bipbop.png"/></channel>
+  <channel id="usp-live"><display-name>Live Test Stream (Unified Streaming)</display-name><icon src="https://hotdogtv.app/test/usp-live.png"/></channel>
   <programme start="20261201000000 +0000" stop="20261201010000 +0000" channel="bbb"><title>Big Buck Bunny</title><desc>Blender Foundation&#x27;s open movie about a giant rabbit and three bullying rodents. Creative Commons Attribution 3.0.</desc><category>Animation</category></programme>
   <programme start="20261201010000 +0000" stop="20261201020000 +0000" channel="bbb"><title>Big Buck Bunny: Encore</title><desc>Another chance to see the open movie from the Blender Institute. Creative Commons Attribution 3.0.</desc><category>Animation</category></programme>
   <programme start="20261201020000 +0000" stop="20261201033000 +0000" channel="bbb"><title>Open Movie Hour</title><desc>Big Buck Bunny on a loop: a free, openly licensed short from the Blender Foundation.</desc><category>Animation</category></programme>
