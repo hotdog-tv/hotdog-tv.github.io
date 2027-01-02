@@ -1,0 +1,8 @@
+{
+  "version": "0.6.15",
+  "url": "https://dl.hotdogtv.app/01da8b4bb36e7552/HotdogTV-Sync-Setup-0.6.15.exe",
+  "sha256": "01da8b4bb36e755277aa4798f1baf25f29645c16decd4846b12d3a905052b772",
+  "size": 11834418,
+  "notes": "Sync server 0.6.15: Fixed: catch-up was missing on some M3U playlists.",
+  "released": "2027-01-01T06:14:50.035Z"
+}

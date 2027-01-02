@@ -1,0 +1,25 @@
+{
+  "version": "0.6.15",
+  "url": "https://dl.hotdogtv.app/77ee286f86e82035/HotdogTV-Sync-0.6.15-linux-amd64.tar.gz",
+  "sha256": "77ee286f86e820357afe5aac0bb000a5e5c0f6ac2475fadce3d88c1c3e351725",
+  "size": 6768257,
+  "notes": "Sync server 0.6.15: Fixed: catch-up was missing on some M3U playlists.",
+  "released": "2027-01-01T06:14:55.032Z",
+  "files": {
+    "amd64": {
+      "url": "https://dl.hotdogtv.app/77ee286f86e82035/HotdogTV-Sync-0.6.15-linux-amd64.tar.gz",
+      "sha256": "77ee286f86e820357afe5aac0bb000a5e5c0f6ac2475fadce3d88c1c3e351725",
+      "size": 6768257
+    },
+    "arm64": {
+      "url": "https://dl.hotdogtv.app/c53749d6aa11134b/HotdogTV-Sync-0.6.15-linux-arm64.tar.gz",
+      "sha256": "c53749d6aa11134b886c10ced9c37774e8df198c3d7c856907c97089c8113d3d",
+      "size": 6268590
+    },
+    "armv7": {
+      "url": "https://dl.hotdogtv.app/229b6e8af1acf481/HotdogTV-Sync-0.6.15-linux-armv7.tar.gz",
+      "sha256": "229b6e8af1acf4815269bf8a8676729a95d148c1568ef9a31b9f3b69235c89fc",
+      "size": 6440449
+    }
+  }
+}

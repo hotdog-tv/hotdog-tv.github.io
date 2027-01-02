@@ -1,0 +1,13 @@
+{
+  "version": "0.6.15",
+  "url": "https://dl.hotdogtv.app/bdd1de9c258f6a9c/HotdogTV-Sync-0.6.15-mac.tar.gz",
+  "sha256": "bdd1de9c258f6a9c7df453d3644309930a1ddd0eb054bf3e74e8386831f35007",
+  "size": 13326780,
+  "notes": "Sync server 0.6.15: Fixed: catch-up was missing on some M3U playlists.",
+  "released": "2027-01-01T06:14:59.189Z",
+  "pkg": {
+    "url": "https://dl.hotdogtv.app/f41988a186fcbca2/HotdogTV-Sync-0.6.15-mac.pkg",
+    "sha256": "f41988a186fcbca28f162f24ed0237a1787ac7fc243e8d52320da901b5d80002",
+    "size": 13489111
+  }
+}

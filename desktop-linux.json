@@ -1,0 +1,8 @@
+{
+  "version": "0.3.15",
+  "url": "https://dl.hotdogtv.app/6464d202ff24ba35/HotdogTV-0.3.15-x86_64.AppImage",
+  "sha256": "6464d202ff24ba35e18dff2c243c7f90e947893e9060105f95cbf52ba012b746",
+  "size": 66021880,
+  "notes": "Hotdog TV 0.3.15: Simkl integration now available. New games: Pinball, with six tables, and Snap. Solitaire: clearer cards, hints and turn 3. Play every game with the mouse. Stop a live channel from the media buttons. Choose how often playlists and TV guides update. Release dates on movies, shows and episodes. TiviMate import now takes backups from TiviMate 5.1. Fixed: catch-up was missing on some M3U playlists, and Four in a Row hid some of its messages.",
+  "released": "2027-01-01T12:52:40.479Z"
+}

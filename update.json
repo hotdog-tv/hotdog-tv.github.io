@@ -1,0 +1,10 @@
+{
+  "versionCode": 132,
+  "versionName": "0.16.13",
+  "apk": "https://dl.hotdogtv.app/e4a4e31345f60825/hotdogtv-0.16.13.apk",
+  "sha256": "e4a4e31345f6082514c6412692ec9abe7e1908d40a516ceb2a41da260145d6b8",
+  "size": 11845418,
+  "notes": "Hotdog TV 0.16.13: Phones and tablets now have their own touchscreen layout. Simkl integration now available. Audiobooks and eBooks from Silo. Pinball: six tables to choose from. Solitaire: clearer cards, hints and turn 3. Stop a live channel from the media buttons. Choose how often playlists and TV guides update. Release dates on movies, shows and episodes. TiviMate import now takes backups from TiviMate 5.1. Fixed: catch-up was missing on some M3U playlists, and Four in a Row hid some of its messages.",
+  "changelog": "https://hotdogtv.app/changelog-android",
+  "released": "2027-01-01T12:52:26.139Z"
+}

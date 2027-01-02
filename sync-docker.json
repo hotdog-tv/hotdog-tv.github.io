@@ -1,0 +1,6 @@
+{
+  "version": "0.6.15",
+  "image": "ghcr.io/hotdog-tv/hotdogtv-sync:0.6.15",
+  "notes": "Sync server 0.6.15: Fixed: catch-up was missing on some M3U playlists.",
+  "released": "2027-01-01T06:19:02.723Z"
+}
