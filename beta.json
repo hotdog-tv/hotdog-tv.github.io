@@ -1,0 +1,10 @@
+{
+  "versionCode": 133,
+  "versionName": "0.16.14",
+  "apk": "https://dl.hotdogtv.app/a8e650cb6b742345/hotdogtv-0.16.14.apk",
+  "sha256": "a8e650cb6b74234514c23f7ddfa5b50d9f9eb656c2b65f546d73a7d143bae9d2",
+  "size": 11844390,
+  "notes": "Hotdog TV 0.16.14: Fixes and improvements.",
+  "changelog": "https://hotdogtv.app/changelog-beta",
+  "released": "2027-01-02T06:31:26.973Z"
+}
